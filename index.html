@@ -1,0 +1,224 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>청년부 기도 체크</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=Noto+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and warm
+   IDEA a day's sky: the sun travels morning, noon, evening and each prayer time lights up
+   PICTURE wide sun-path arc with three stations that fill as requests are prayed for
+   COLOUR white ground, night-navy ink, dawn orange, noon gold, evening indigo
+   TYPE Gothic A1 800 + Noto Sans KR
+   LAYOUT title, sky band full width, slot tabs, list of requests; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1224);--ink:light-dark(#1b2340,#eef0fa);--mute:light-dark(#5d6480,#a5abc6);--line:light-dark(#e3e5ee,#262c48);--card:light-dark(#f6f7fb,#161b33);--m:#ee7d3b;--n:#d9a400;--e:light-dark(#3d4aa8,#8f9bff);--sky1:light-dark(#fff1e4,#1a1f3d);--sky2:light-dark(#e9efff,#0e1224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px}
+h1{font:800 clamp(30px,6vw,44px)/1.1 "Gothic A1",sans-serif;letter-spacing:-.02em;margin:0}
+.date{color:var(--mute);font-size:15px}
+.sky{position:relative;height:210px;background:linear-gradient(var(--sky1),var(--sky2));border-radius:18px;margin-top:16px;overflow:hidden}
+.sky svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 14px "Noto Sans KR",sans-serif;paint-order:stroke;stroke:var(--sky2);stroke-width:4px}
+.summary{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 4px;color:var(--mute);font-size:15px}
+.summary b{color:var(--ink);font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 14px}
+.tab{font:600 16px "Noto Sans KR",sans-serif;padding:12px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}
+.tab small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.tab[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.tab:focus-visible,.chk:focus-visible,button:focus-visible{outline:3px solid var(--c,var(--e));outline-offset:2px}
+.all{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.all h2{font:800 22px "Gothic A1",sans-serif;margin:0}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 14px 12px}
+li.done{border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+.chk{width:44px;height:44px;border-radius:50%;border:2px solid var(--c);background:transparent;cursor:pointer;display:grid;place-items:center;color:#fff;font-size:20px}
+li.done .chk{background:var(--c)}
+.who{font-weight:600}
+.who .tag{font-weight:400;font-size:13px;color:var(--mute);margin-left:6px}
+.txt{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+li.ans .txt{color:var(--mute)}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
+.more{background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:8px}
+.menu{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 14px "Noto Sans KR",sans-serif;padding:9px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.warn{color:#c2372b;border-color:#e7b3ae}
+form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:24px 0}
+form h3{margin:0;font:800 18px "Gothic A1",sans-serif}
+input,textarea{font:16px "Noto Sans KR",sans-serif;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px}
+.empty{padding:28px 16px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 40px}
+.day{text-align:center;font-size:13px;color:var(--mute)}
+.day .b{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.day .b i{height:9px;border-radius:4px;background:var(--line)}
+@media(prefers-reduced-motion:no-preference){.sun{transition:transform .6s ease}.st{transition:stroke-dashoffset .5s ease}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>청년부 기도 체크</h1>
+    <div class="date" id="date"></div>
+  </header>
+  <div class="sky" id="sky"><svg id="svg" aria-label="오늘의 기도 진행"></svg></div>
+  <div class="summary" id="summary"></div>
+
+  <div class="tabs" role="group" aria-label="기도 시간">
+    <button class="tab" data-s="m" style="--c:var(--m)">아침<small>06–11시</small></button>
+    <button class="tab" data-s="n" style="--c:var(--n)">점심<small>11–17시</small></button>
+    <button class="tab" data-s="e" style="--c:var(--e)">저녁<small>17시 이후</small></button>
+  </div>
+
+  <div class="all"><h2 id="listTitle">기도 제목</h2><button class="btn" id="allBtn">모두 체크</button></div>
+  <ul id="list"></ul>
+
+  <form id="form">
+    <h3>기도 제목 올리기</h3>
+    <input id="fName" maxlength="30" placeholder="이름 (예: 김하늘)" required>
+    <textarea id="fText" maxlength="400" placeholder="함께 기도해 주세요" required></textarea>
+    <div class="row"><span class="note" id="mode"></span><button class="btn pri" type="submit">올리기</button></div>
+  </form>
+
+  <h2 style="font:800 20px 'Gothic A1',sans-serif;margin:0">최근 7일</h2>
+  <div class="week" id="week"></div>
+</div>
+
+<script>
+{
+const SL={m:{n:'아침',c:'var(--m)'},n:{n:'점심',c:'var(--n)'},e:{n:'저녁',c:'var(--e)'}};
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();
+const today=key(now);
+const h=now.getHours();
+let slot=h<11?'m':h<17?'n':'e';
+let prayers=[],checks={m:[],n:[],e:[]},week={},openId=null,db=null,uid=null,local=false;
+document.getElementById('date').textContent=now.toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+
+const SAMPLE=[
+ {id:'s1',name:'김하늘',text:'취업 면접이 다음 주 화요일에 있어요. 떨지 않고 준비한 만큼 말할 수 있도록.',createdAt:3,answered:false},
+ {id:'s2',name:'이도윤',text:'어머니 수술이 잘 끝나고 회복이 빠르도록 기도 부탁드려요.',createdAt:2,answered:false},
+ {id:'s3',name:'박서진',text:'기말고사 기간에 체력과 집중력을 지켜 주시길.',createdAt:1,answered:true}
+];
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function svgDraw(){
+  const s=document.getElementById('svg'),W=s.clientWidth,H=s.clientHeight;
+  const x0=W*.12,x1=W*.88,base=H-46,top=34;
+  const pt=t=>{const x=x0+(x1-x0)*t;const y=base-(base-top)*Math.sin(Math.PI*t);return[x,y]};
+  let path='';for(let i=0;i<=40;i++){const[x,y]=pt(i/40);path+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}
+  const st=[['m',.12],['n',.5],['e',.88]];
+  const total=Math.max(prayers.filter(p=>!p.answered).length,1);
+  const hr=h+now.getMinutes()/60;const t=Math.min(Math.max((hr-6)/16,0),1);const[sx,sy]=pt(t);
+  let g=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="1.5"/>
+  <path d="${path}" fill="none" stroke="var(--mute)" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 6"/>
+  <g class="sun" style="transform:translate(${sx}px,${sy}px)"><circle r="22" fill="var(--n)" opacity=".18"/><circle r="12" fill="var(--n)"/></g>`;
+  st.forEach(([k,tt])=>{
+    const[x,y]=pt(tt);const r=24,C=2*Math.PI*r;const done=active().filter(p=>checks[k].includes(p.id)).length;const f=done/total;
+    g+=`<g data-s="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="var(--line)" stroke-width="6"/>
+    <circle class="st" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${SL[k].c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}" transform="rotate(-90 ${x} ${y})"/>
+    <text x="${x}" y="${y+5}" text-anchor="middle" fill="var(--ink)">${f>=1?'✓':done}</text>
+    <text x="${x}" y="${base+26}" text-anchor="middle" fill="${k===slot?'var(--ink)':'var(--mute)'}">${SL[k].n}</text></g>`;
+  });
+  s.innerHTML=g;
+  s.querySelectorAll('g[data-s]').forEach(n=>n.onclick=()=>setSlot(n.dataset.s));
+}
+const ro=new ResizeObserver(svgDraw);ro.observe(document.getElementById('sky'));
+
+const active=()=>prayers.filter(p=>!p.answered);
+
+function render(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===slot));
+  const a=active(),n=a.length;
+  const doneSlots=['m','n','e'].filter(k=>n&&a.every(p=>checks[k].includes(p.id))).length;
+  document.getElementById('summary').innerHTML=`<span>기도 제목 <b>${n}개</b></span><span>오늘 마친 기도 <b>${doneSlots} / 3</b></span>`+(prayers.length-n?`<span>응답 받음 <b>${prayers.length-n}개</b></span>`:'');
+  document.getElementById('listTitle').textContent=SL[slot].n+' 기도';
+  const allDone=n&&a.every(p=>checks[slot].includes(p.id));
+  const ab=document.getElementById('allBtn');ab.textContent=allDone?'모두 해제':'모두 체크';ab.hidden=!n;
+  const list=document.getElementById('list');
+  if(!prayers.length){list.innerHTML='<div class="empty">아직 올라온 기도 제목이 없어요.<br>아래에서 첫 기도 제목을 올려 주세요.</div>'}
+  else list.innerHTML=[...a,...prayers.filter(p=>p.answered)].map(p=>{
+    const d=checks[slot].includes(p.id);
+    return `<li class="${d?'done':''} ${p.answered?'ans':''}" style="--c:${SL[slot].c}">
+      ${p.answered?'<span class="chk" style="border-color:var(--line);color:var(--mute);font-size:14px">응답</span>':`<button class="chk" data-id="${esc(p.id)}" aria-pressed="${d}" aria-label="${esc(p.name)} ${SL[slot].n} 기도 체크">${d?'✓':''}</button>`}
+      <div><div class="who">${esc(p.name)}${p.sample?'<span class="tag">예시</span>':''}${p.answered?'<span class="tag">응답 받음 🙏</span>':''}</div>
+      <p class="txt">${esc(p.text)}</p>
+      ${p.answered?'':`<div class="dots">${['m','n','e'].map(k=>`<i title="${SL[k].n}" style="${checks[k].includes(p.id)?'background:'+SL[k].c+';border-color:'+SL[k].c:''}"></i>`).join('')}</div>`}</div>
+      <button class="more" data-more="${esc(p.id)}" aria-label="더보기">⋯</button>
+      ${openId===p.id?`<div class="menu"><button class="btn" data-ans="${esc(p.id)}">${p.answered?'다시 기도하기':'응답 받았어요'}</button><button class="btn warn" data-del="${esc(p.id)}">삭제</button><button class="btn" data-more="${esc(p.id)}">닫기</button></div>`:''}
+    </li>`}).join('');
+  list.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>toggle(b.dataset.id));
+  list.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{openId=openId===b.dataset.more?null:b.dataset.more;render()});
+  list.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>answer(b.dataset.ans));
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(b.dataset.c){del(b.dataset.del)}else{b.dataset.c=1;b.textContent='정말 삭제할까요?'}});
+  svgDraw();renderWeek();
+}
+
+function renderWeek(){
+  week[today]=checks;const n=active().length;
+  const days=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d)}
+  document.getElementById('week').innerHTML=days.map(d=>{const c=week[key(d)]||{};
+    return `<div class="day">${d.toLocaleDateString('ko-KR',{weekday:'short'})}<div class="b">${['m','n','e'].map(k=>`<i style="${(c[k]||[]).length&&n&&(c[k]||[]).length>=Math.min(n,(c[k]||[]).length)?'background:'+SL[k].c:''}"></i>`).join('')}</div></div>`}).join('');
+}
+
+function setSlot(s){slot=s;openId=null;render()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setSlot(b.dataset.s));
+
+let saving=Promise.resolve();
+function saveChecks(){
+  if(local){ls.set('pc-'+today,checks);return}
+  const data={m:[...checks.m],n:[...checks.n],e:[...checks.e],date:today};
+  saving=saving.then(()=>db.collection('data/users/'+uid).doc(today).set(data)).catch(()=>{});
+}
+function toggle(id){const a=checks[slot];const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);saveChecks();render()}
+document.getElementById('allBtn').onclick=()=>{const a=active();const all=a.every(p=>checks[slot].includes(p.id));checks[slot]=all?[]:a.map(p=>p.id);saveChecks();render()};
+
+async function answer(id){const p=prayers.find(x=>x.id===id);if(!p)return;openId=null;
+  if(local){p.answered=!p.answered;ls.set('pc-list',prayers);render();return}
+  try{await db.collection('prayers').doc(id).update({answered:!p.answered})}catch(e){note('저장하지 못했어요. 권한을 확인해 주세요.')}}
+async function del(id){openId=null;
+  if(local){prayers=prayers.filter(p=>p.id!==id);ls.set('pc-list',prayers);render();return}
+  try{await db.collection('prayers').doc(id).delete()}catch(e){note('삭제하지 못했어요. 권한을 확인해 주세요.')}}
+function note(t){document.getElementById('mode').textContent=t}
+
+document.getElementById('form').addEventListener('submit',async e=>{
+  e.preventDefault();const n=document.getElementById('fName'),t=document.getElementById('fText');
+  const item={name:n.value.trim(),text:t.value.trim(),createdAt:Date.now(),answered:false};
+  if(!item.name||!item.text)return;
+  if(local){item.id='l'+Date.now();prayers.unshift(item);ls.set('pc-list',prayers);n.value=t.value='';render();return}
+  try{if(uid)item.by=uid;await db.collection('prayers').add(item);n.value=t.value='';note('올렸어요. 함께 기도할게요.')}catch(err){note('올리지 못했어요. 이 페이지에 쓰기 권한이 있는지 확인해 주세요.')}
+});
+
+function startLocal(){
+  local=true;prayers=ls.get('pc-list')||SAMPLE.map(p=>({...p,sample:true}));
+  checks=ls.get('pc-'+today)||{m:[],n:[],e:[]};
+  for(let i=1;i<7;i++){const d=new Date(now);d.setDate(d.getDate()-i);const v=ls.get('pc-'+key(d));if(v)week[key(d)]=v}
+  note('이 기기에만 저장되는 체험 모드예요. 예시 기도 제목이 들어 있어요.');render();
+}
+
+render();
+(async()=>{
+  const timer=setTimeout(()=>{if(!db)startLocal()},10000);
+  db=await window.claude?.use?.('db').catch(()=>null);
+  const user=await window.claude?.use?.('user').catch(()=>null);
+  clearTimeout(timer);
+  if(!db||local){if(!local)startLocal();db=null;return}
+  try{uid=await user?.id()}catch(e){}
+  if(!uid){startLocal();return}
+  note('올린 기도 제목은 청년부 모두에게 보여요. 체크는 나만 봐요.');
+  db.collection('prayers').orderBy('createdAt','desc').onSnapshot(s=>{prayers=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>note('기도 제목을 불러오지 못했어요.'));
+  const mine=db.collection('data/users/'+uid);
+  mine.doc(today).onSnapshot(s=>{if(s.exists){const d=s.data();checks={m:[...(d.m||[])],n:[...(d.n||[])],e:[...(d.e||[])]};render()}});
+  for(let i=1;i<7;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=key(d);
+    mine.doc(k).get().then(s=>{if(s.exists){week[k]=s.data();renderWeek()}}).catch(()=>{})}
+})();
+}
+</script>
+
+</body></html>
